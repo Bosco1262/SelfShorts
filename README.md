@@ -37,6 +37,13 @@ npm start
 
 Simply drop your files into the `media/` folder and refresh the page.
 
+### Media File Filtering
+
+When loading files from the `media/` directory, a two-layer filtering process is applied:
+
+1. **Server-side** (`server.js:51-53`): `readdirSync` filters out hidden files (names starting with `.`).
+2. **Client-side** (`index.html:1244-1266`): After fetching the file list, unrecognized extensions are excluded. Only files matching one of the `Supported Formats` shown above are displayed; all others are silently dropped.
+
 ## Project Structure
 
 ```
