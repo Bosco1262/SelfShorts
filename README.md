@@ -16,6 +16,7 @@ A TikTok-style full-screen vertical feed player for local videos, images, and au
 - **Mute Toggle** — Press `M` or click the mute button
 - **Unmute on First Click** — Click anywhere to unmute on first visit (browser autoplay policy)
 - **Keyboard Shortcuts** — `↑↓` navigation, `←→` seek, `R` shuffle
+- **Language Switch** — `EN / 中文` button, `?lang=` parameter, browser auto-detect, English fallback
 - **Responsive** — Adapts to mobile and desktop
 
 ## Quick Start
@@ -42,7 +43,18 @@ Simply drop your files into the `media/` folder and refresh the page.
 When loading files from the `media/` directory, a two-layer filtering process is applied:
 
 1. **Server-side** (`server.js:51-53`): `readdirSync` filters out hidden files (names starting with `.`).
-2. **Client-side** (`index.html:1244-1266`): After fetching the file list, unrecognized extensions are excluded. Only files matching one of the `Supported Formats` shown above are displayed; all others are silently dropped.
+2. **Client-side** (`index.html:1400-1422`): After fetching the file list, unrecognized extensions are excluded. Only files matching one of the `Supported Formats` shown above are displayed; all others are silently dropped.
+
+### Language
+
+The UI resolves its display language with a fixed priority:
+
+1. **Manual parameter** — `?lang=`, `?language=`, or `?l=` in the URL (e.g. `?lang=zh-CN`)
+2. **Saved manual choice** — the `EN / 中文` button in the control bar, persisted in `localStorage`
+3. **Browser language** — `navigator.language(s)`
+4. **English** — guaranteed fallback
+
+Supported values are `en` and `zh-CN` (any `zh-*` tag maps to Simplified Chinese); unsupported values fall through to the next priority.
 
 ## Project Structure
 

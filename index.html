@@ -349,6 +349,11 @@
         height: 16px;
         fill: currentColor;
       }
+      .lang-btn {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+      }
       .time-code {
         font-size: 10px;
         color: var(--text-sub);
@@ -694,24 +699,29 @@
   </head>
   <body>
     <div class="app" id="app">
-      <div id="speedHud">2x Speed</div>
+      <div id="speedHud" data-i18n="speedHud">2x Speed</div>
 
       <div class="kbd-legend">
-        <div class="kbd-title">Keyboard</div>
+        <div class="kbd-title" data-i18n="kbdTitle">Keyboard</div>
         <div class="kbd-row">
-          <span>Prev / Next</span><kbd class="kbd-key">↑↓</kbd>
+          <span data-i18n="kbdPrevNext">Prev / Next</span
+          ><kbd class="kbd-key">↑↓</kbd>
         </div>
         <div class="kbd-row">
-          <span>Play / Pause</span><kbd class="kbd-key">Space</kbd>
+          <span data-i18n="kbdPlayPause">Play / Pause</span
+          ><kbd class="kbd-key">Space</kbd>
         </div>
         <div class="kbd-row">
-          <span>Toggle Mute</span><kbd class="kbd-key">M</kbd>
+          <span data-i18n="kbdMute">Toggle Mute</span
+          ><kbd class="kbd-key">M</kbd>
         </div>
         <div class="kbd-row">
-          <span>Seek Back / Forward</span><kbd class="kbd-key">←→</kbd>
+          <span data-i18n="kbdSeek">Seek Back / Forward</span
+          ><kbd class="kbd-key">←→</kbd>
         </div>
         <div class="kbd-row">
-          <span>Shuffle</span><kbd class="kbd-key">R</kbd>
+          <span data-i18n="kbdShuffle">Shuffle</span
+          ><kbd class="kbd-key">R</kbd>
         </div>
       </div>
 
@@ -721,7 +731,7 @@
             d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM12 4L9.91 6.09 12 8.18V4zm6.5 8c0 2.94-1.81 5.46-4.38 6.47l1.45 1.45C19.22 18.36 21 15.39 21 12c0-4.34-2.92-8-6.88-9.12l-1.45 1.45c2.93.93 4.83 3.65 4.83 6.67zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 1.5L9.64 3.86 12 6.22V1.5z"
           />
         </svg>
-        <span>Muted! click anywhere to unmute</span>
+        <span data-i18n="unmuteAlert">Muted! click anywhere to unmute</span>
       </div>
 
       <div class="feed" id="feed"></div>
@@ -756,7 +766,19 @@
           <div class="time-code" id="timeCode">00:00 / 00:00</div>
         </div>
         <div class="ctrl-right">
-          <button class="ctrl-btn" id="btnShuffle" title="Shuffle">
+          <button
+            class="ctrl-btn lang-btn"
+            id="btnLang"
+            title="Switch language"
+          >
+            中文
+          </button>
+          <button
+            class="ctrl-btn"
+            id="btnShuffle"
+            title="Shuffle"
+            data-i18n-title="kbdShuffle"
+          >
             <svg viewBox="0 0 24 24">
               <path
                 d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"
@@ -777,7 +799,13 @@
 
       <div class="comment-drawer" id="commentDrawer">
         <div class="drawer-header">
-          <div class="drawer-title" id="commentTitle">Comments</div>
+          <div
+            class="drawer-title"
+            id="commentTitle"
+            data-i18n="commentsTitle"
+          >
+            Comments
+          </div>
           <div class="drawer-close" id="commentClose">
             <svg viewBox="0 0 24 24">
               <path
@@ -807,6 +835,141 @@
         ogg: "audio/ogg",
         wma: "audio/wma",
       };
+
+      // Language resolution: manual param → saved choice → browser → English
+      // 语言解析：手动参数 → 已保存选择 → 浏览器 → 英文
+      const LANG_KEY = "selfshorts.lang";
+      const I18N = {
+        en: {
+          speedHud: "2x Speed",
+          kbdTitle: "Keyboard",
+          kbdPrevNext: "Prev / Next",
+          kbdPlayPause: "Play / Pause",
+          kbdMute: "Toggle Mute",
+          kbdSeek: "Seek Back / Forward",
+          kbdShuffle: "Shuffle",
+          unmuteAlert: "Muted! click anywhere to unmute",
+          commentsTitle: "Comments",
+          commentsCount: "{n} comments",
+          share: "Share",
+          linkCopied: "Link copied!",
+          emptyTitle: "media folder is empty",
+          emptyHint: "Drop videos/images/audio into the media/ directory",
+          langToggle: "中文",
+          switchLang: "Switch language",
+        },
+        "zh-CN": {
+          speedHud: "2 倍速",
+          kbdTitle: "键盘",
+          kbdPrevNext: "上一个 / 下一个",
+          kbdPlayPause: "播放 / 暂停",
+          kbdMute: "静音切换",
+          kbdSeek: "快进快退",
+          kbdShuffle: "随机重排",
+          unmuteAlert: "已静音！点击任意位置取消静音",
+          commentsTitle: "评论",
+          commentsCount: "{n} 条评论",
+          share: "分享",
+          linkCopied: "链接已复制！",
+          emptyTitle: "media 文件夹为空",
+          emptyHint: "将视频 / 图片 / 音频文件放入 media/ 目录",
+          langToggle: "EN",
+          switchLang: "切换语言",
+        },
+      };
+
+      // Normalize a language tag to a supported value, or null
+      // 将语言标记规范化为受支持的值，否则返回 null
+      function normalizeLang(v) {
+        if (!v) return null;
+        const base = String(v)
+          .trim()
+          .toLowerCase()
+          .replace(/_/g, "-")
+          .split("-")[0];
+        if (base === "zh") return "zh-CN";
+        if (base === "en") return "en";
+        return null;
+      }
+
+      // Detect the browser language
+      // 检测浏览器语言
+      function detectLang() {
+        const list = navigator.languages?.length
+          ? navigator.languages
+          : [navigator.language];
+        for (const l of list) {
+          const n = normalizeLang(l);
+          if (n) return n;
+        }
+        return null;
+      }
+
+      // Try manual param, then saved choice, then detection, then English
+      // 依次尝试手动参数、已保存选择、自动检测，最后英文
+      function resolveLang() {
+        const q = new URLSearchParams(location.search);
+        for (const key of ["lang", "language", "l"]) {
+          const n = normalizeLang(q.get(key));
+          if (n) return n;
+        }
+        let stored = null;
+        try {
+          stored = normalizeLang(localStorage.getItem(LANG_KEY));
+        } catch {}
+        return stored || detectLang() || "en";
+      }
+
+      let lang = resolveLang();
+      let commentTotal = 0;
+
+      function t(key) {
+        return (I18N[lang] && I18N[lang][key]) || I18N.en[key];
+      }
+
+      function updateCommentTitle() {
+        if (!commentTotal) return;
+        const title = document.getElementById("commentTitle");
+        title.textContent = t("commentsCount").replace("{n}", commentTotal);
+      }
+
+      // Apply the current language to the whole UI
+      // 将当前语言应用到整个界面
+      function applyI18n() {
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          el.textContent = t(el.dataset.i18n);
+        });
+        document.querySelectorAll("[data-i18n-title]").forEach((el) => {
+          el.title = t(el.dataset.i18nTitle);
+        });
+        const btn = document.getElementById("btnLang");
+        btn.textContent = t("langToggle");
+        btn.title = t("switchLang");
+        btn.setAttribute("aria-label", t("switchLang"));
+        updateCommentTitle();
+      }
+
+      // Switch language, optionally saving the manual choice
+      // 切换语言，并可选保存手动选择
+      function setLang(next, persist) {
+        lang = next;
+        if (persist) {
+          try {
+            localStorage.setItem(LANG_KEY, lang);
+          } catch {}
+        }
+        applyI18n();
+      }
+
+      // Bind at init so the switch also works when the feed is empty
+      // 在初始化时绑定，确保媒体为空时切换按钮仍可用
+      document.getElementById("btnLang").onclick = (e) => {
+        e.stopPropagation();
+        setLang(lang === "en" ? "zh-CN" : "en", true);
+      };
+
+      applyI18n();
 
       const H = `<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
       const CM = `<svg viewBox="0 0 24 24"><path d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18zM18 14H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>`;
@@ -961,12 +1124,12 @@
       }
 
       function openComments() {
-        const n = Math.floor(Math.random() * 20) + 10;
-        document.getElementById("commentTitle").textContent = n + " comments";
+        commentTotal = Math.floor(Math.random() * 20) + 10;
+        updateCommentTitle();
         const list = document.getElementById("commentsList");
         list.innerHTML = "";
         const pool = shuffle([...COMMENTS]);
-        for (let i = 0; i < Math.min(n, pool.length); i++) {
+        for (let i = 0; i < Math.min(commentTotal, pool.length); i++) {
           const u = USERS[i % USERS.length];
           const el = document.createElement("div");
           el.className = "comment";
@@ -1201,14 +1364,14 @@
         // 分享
         const shEl = document.createElement("div");
         shEl.className = "sidebar-action";
-        shEl.innerHTML = `<div class="sidebar-icon">${SH}</div><span class="sidebar-label">Share</span>`;
+        shEl.innerHTML = `<div class="sidebar-icon">${SH}</div><span class="sidebar-label" data-i18n="share">${t("share")}</span>`;
         shEl.addEventListener("click", (e) => {
           e.preventDefault();
           e.stopPropagation();
           navigator.clipboard.writeText(
             window.location.origin + "/" + item.url,
           );
-          alert("Link copied!");
+          alert(t("linkCopied"));
         });
         sidebar.appendChild(shEl);
 
@@ -1269,7 +1432,7 @@
         }
 
         if (items.length === 0) {
-          feedEl.innerHTML = `<div style="display:flex;height:100%;align-items:center;justify-content:center;"><div class="empty"><div class="empty-icon">📂</div><h3 style="color:#fff;margin-bottom:8px;">media folder is empty</h3><p style="font-size:12px;">Drop videos/images/audio into the media/ directory</p></div></div>`;
+          feedEl.innerHTML = `<div style="display:flex;height:100%;align-items:center;justify-content:center;"><div class="empty"><div class="empty-icon">📂</div><h3 style="color:#fff;margin-bottom:8px;" data-i18n="emptyTitle">${t("emptyTitle")}</h3><p style="font-size:12px;" data-i18n="emptyHint">${t("emptyHint")}</p></div></div>`;
           return;
         }
 
